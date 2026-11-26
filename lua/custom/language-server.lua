@@ -1,7 +1,16 @@
 local M = {
   managed_servers = {},
   unmanaged_servers = {
+    cue = {},
+    gleam = {},
     mise = {},
+    pkl = {},
+    phpantom_lsp = {
+      on_attach = function(client)
+        client.server_capabilities.documentFormattingProvider = false
+        client.server_capabilities.documentRangeFormattingProvider = false
+      end,
+    },
   },
 }
 local managed_servers = M.managed_servers
@@ -46,14 +55,7 @@ managed_servers.jsonls = {
   end,
 }
 
-managed_servers.lua_ls = { settings = { Lua = { workspace = { checkThirdParty = 'Disable' } } } }
-
-managed_servers.phpactor = {
-  init_options = {
-    ['language_server_phpstan.enabled'] = false,
-    ['language_server_psalm.enabled'] = false,
-  },
-}
+managed_servers.kotlin_lsp = {}
 
 managed_servers.pyright = {}
 
@@ -97,7 +99,9 @@ managed_servers.tailwindcss = {}
 
 managed_servers.taplo = {}
 
-managed_servers.terraformls = {}
+managed_servers.templ = {}
+
+managed_servers.tofu_ls = {}
 
 local ts_ls_inlayhint_config = {
   inlayHints = {
@@ -117,15 +121,15 @@ managed_servers.ts_ls = {
   single_file_support = false,
 }
 
-managed_servers.twiggy_language_server = {
-  settings = {
-    twiggy = {
-      framework = 'symfony',
-      phpExecutable = 'php',
-      symfonyConsolePath = 'bin/console',
-    },
-  },
-}
+-- managed_servers.twiggy_language_server = {
+--   settings = {
+--     twiggy = {
+--       framework = 'symfony',
+--       phpExecutable = 'php',
+--       symfonyConsolePath = 'bin/console',
+--     },
+--   },
+-- }
 
 managed_servers.vue_ls = { init_options = { vue = { hybridMode = false } } }
 
