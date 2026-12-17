@@ -32,6 +32,10 @@ vim.diagnostic.config {
 
 local language_servers = require 'custom.language-server'
 
+local function show_diagnostic(_, bufnr)
+  vim.diagnostic.open_float { bufnr = bufnr, scope = 'cursor', focus = false }
+end
+
 require('lsp-setup').setup {
   servers = language_servers.managed_servers,
   on_attach = function() end, -- Conform owns format-on-save.
@@ -48,13 +52,13 @@ require('lsp-setup').setup {
     ['<space>ca'] = { cmd = vim.lsp.buf.code_action, opts = { desc = 'Code Action' } },
     ['[d'] = {
       cmd = function()
-        vim.diagnostic.jump { count = -1, float = true }
+        vim.diagnostic.jump { count = -1, on_jump = show_diagnostic }
       end,
       opts = { desc = 'Prev Diagnostic' },
     },
     [']d'] = {
       cmd = function()
-        vim.diagnostic.jump { count = 1, float = true }
+        vim.diagnostic.jump { count = 1, on_jump = show_diagnostic }
       end,
       opts = { desc = 'Next Diagnostic' },
     },
